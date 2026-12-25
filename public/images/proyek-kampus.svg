@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Gambar placeholder proyek kampus">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8e4f7"/>
+      <stop offset="1" stop-color="#cfd8f5"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c5fd7"/>
+      <stop offset="1" stop-color="#3b3f9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="1040" cy="140" r="170" fill="#ffffff" opacity="0.4"/>
+  <circle cx="150" cy="640" r="200" fill="#ffffff" opacity="0.35"/>
+
+  <!-- laptop -->
+  <rect x="330" y="190" width="540" height="340" rx="22" fill="#2b2e5a"/>
+  <rect x="352" y="212" width="496" height="296" rx="10" fill="url(#screen)"/>
+  <rect x="240" y="530" width="720" height="30" rx="15" fill="#3a3d70"/>
+
+  <!-- browser dots and UI -->
+  <circle cx="382" cy="240" r="7" fill="#f7a8a8"/>
+  <circle cx="406" cy="240" r="7" fill="#f7d98a"/>
+  <circle cx="430" cy="240" r="7" fill="#9ee2b8"/>
+  <rect x="384" y="280" width="200" height="22" rx="11" fill="#ffffff" opacity="0.9"/>
+  <rect x="384" y="320" width="330" height="12" rx="6" fill="#ffffff" opacity="0.45"/>
+  <rect x="384" y="344" width="280" height="12" rx="6" fill="#ffffff" opacity="0.35"/>
+  <rect x="384" y="392" width="130" height="84" rx="14" fill="#ffffff" opacity="0.85"/>
+  <rect x="530" y="392" width="130" height="84" rx="14" fill="#ffffff" opacity="0.5"/>
+  <rect x="676" y="392" width="130" height="84" rx="14" fill="#f3b98a" opacity="0.9"/>
+
+  <!-- graduation cap -->
+  <path d="M240 175 360 120l120 55-120 55Z" fill="#1f6f5c"/>
+  <path d="M330 230v42c0 14 60 14 60 0v-42l-30 14Z" fill="#185545"/>
+  <path d="M470 175v62" stroke="#1f6f5c" stroke-width="7" stroke-linecap="round"/>
+
+  <text x="600" y="660" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#2b2e5a">Proyek Kampus</text>
+
+  <g font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+    <rect x="36" y="672" width="300" height="42" rx="21" fill="#ffffff" opacity="0.92"/>
+    <text x="56" y="699" font-size="19" font-weight="700" fill="#16201d">Gambar placeholder — ganti</text>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Gambar placeholder proyek pondok pesantren">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcece4"/>
+      <stop offset="1" stop-color="#b9d9cb"/>
+    </linearGradient>
+    <linearGradient id="building" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6f5c"/>
+      <stop offset="1" stop-color="#14503f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="960" cy="170" r="95" fill="#fff4d6" opacity="0.9"/>
+  <circle cx="180" cy="640" r="200" fill="#ffffff" opacity="0.3"/>
+
+  <!-- mosque / pesantren -->
+  <rect x="380" y="420" width="440" height="170" rx="8" fill="url(#building)"/>
+  <path d="M395 420c0-105 95-150 205-235 110 85 205 130 205 235Z" fill="url(#building)"/>
+  <path d="M600 160v-50" stroke="#14503f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M593 120a14 14 0 1 0 14 14 11 11 0 1 1-14-14Z" fill="#f0c56a"/>
+
+  <!-- minaret -->
+  <rect x="290" y="330" width="54" height="260" rx="8" fill="#185545"/>
+  <path d="M290 330l27-50 27 50Z" fill="#185545"/>
+  <circle cx="317" cy="272" r="9" fill="#f0c56a"/>
+
+  <!-- windows & door -->
+  <path d="M565 590v-90a35 35 0 0 1 70 0v90Z" fill="#f0c56a"/>
+  <path d="M430 470h50v64h-50zM720 470h50v64h-50z" fill="#f0c56a" opacity="0.85"/>
+  <path d="M455 470a25 25 0 0 1 50 0M745 470a25 25 0 0 1-50 0" fill="#f0c56a" opacity="0.85"/>
+
+  <!-- open book -->
+  <g transform="translate(495 620)">
+    <path d="M0 20c40-16 80-16 105 0 25-16 65-16 105 0v58c-40-14-80-14-105 2-25-16-65-16-105-2Z" fill="#ffffff" stroke="#14503f" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M105 20v60" stroke="#14503f" stroke-width="5"/>
+    <path d="M26 38c22-6 44-6 60 0M26 54c22-6 44-6 60 0M124 38c22-6 44-6 60 0M124 54c22-6 44-6 60 0" stroke="#8fb8a8" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <text x="835" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="50" fill="#14503f">Proyek Pondok</text>
+
+  <g font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+    <rect x="36" y="672" width="300" height="42" rx="21" fill="#ffffff" opacity="0.92"/>
+    <text x="56" y="699" font-size="19" font-weight="700" fill="#16201d">Gambar placeholder — ganti</text>
+  </g>
+</svg>

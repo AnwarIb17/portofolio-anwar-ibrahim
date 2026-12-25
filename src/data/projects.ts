@@ -155,6 +155,7 @@ export const categories: Category[] = [
         description: [
           'Aplikasi toko untuk Away Fotocopy, usaha ATK dan fotocopy. Fiturnya antara lain kasir, stok barang, barcode, kategori, pelanggan, utang, laporan, dan alur kas.',
           'Data tersimpan otomatis di server dan di perangkat. Aplikasi tetap bisa dipakai saat internet putus, dan bisa dipasang di layar utama HP seperti aplikasi biasa.',
+          'Untuk peninjau, tersedia mode tamu (hanya baca). Tombol "Masuk sebagai tamu" ada di halaman masuk. Peninjau bisa melihat daftar barang, laporan, dan tampilan kasir dengan data contoh. Tidak ada data yang bisa diubah atau disimpan.',
         ],
         image: 'images/away-fotocopy.jpg',
         imageAlt: 'Tampilan halaman masuk aplikasi Away Fotocopy — Toko ATK & Fotocopy',
@@ -164,6 +165,11 @@ export const categories: Category[] = [
           {
             label: 'Buka Aplikasi',
             url: 'https://away-fotocopy-w3si1e-preview.freebuff.site',
+            kind: 'demo',
+          },
+          {
+            label: 'Mode Tamu (Hanya Baca)',
+            url: 'https://away-fotocopy-mode-tamu-6s3p5r-preview.freebuff.site',
             kind: 'demo',
           },
           { label: 'Repositori', url: '', kind: 'repo' },

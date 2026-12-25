@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -20,6 +20,27 @@ jobs:
     steps:
       - name: Ambil kode
         uses: actions/checkout@v4
+
+      - name: Ambil gambar asli dari situs preview (hanya jika belum ada)
+        run: |
+          mkdir -p public/images
+          for f in away-fotocopy.jpg undangan-isra-miraj.jpg; do
+            if [ ! -f "public/images/$f" ]; then
+              curl -fsSL --retry 3 -o "public/images/$f" \
+                "https://portofolio-anwar-ibrahim-r7s7he-preview.freebuff.site/images/$f"
+            fi
+          done
+
+      - name: Simpan gambar ke repositori (hanya jika baru diambil)
+        run: |
+          if [ -n "$(git status --porcelain public/images)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/images
+            git commit -m "Tambah gambar asli ke repositori"
+            git pull --rebase origin main
+            git push
+          fi
 
       - name: Pasang Node.js
         uses: actions/setup-node@v4

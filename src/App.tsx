@@ -18,12 +18,14 @@ import {
 } from './data/projects'
 import PixelCharacter from './components/PixelCharacter'
 import ProjectModal from './components/ProjectModal'
+import { playJump, playStep, unlockSfx } from './sfx'
 
 // Ukuran dunia game (dalam piksel dunia)
 const LEVEL_W = 1040
 const END_PAD = 340
 const WALK_SPEED = 560 // px per detik saat tombol panah ditahan
 const WHEEL_FACTOR = 2.2 // px dunia per 1 px roda mouse
+const STEP_INTERVAL = 300 // ms jarak antar bunyi langkah
 
 const FLOWER_COLORS = ['#ff6b8b', '#ffb52e', '#7c5cff', '#ff8c42', '#2ec4b6']
 
@@ -91,6 +93,7 @@ export default function App() {
   const lo = useRef({ current: 0, target: 0, left: false, right: false })
   const activeRef = useRef(0)
   const walkingRef = useRef(false)
+  const lastStepRef = useRef(0)
   const selectedRef = useRef(false)
   const dragRef = useRef<{ id: number; startX: number; startTarget: number } | null>(null)
   const downAtRef = useRef(0)
@@ -128,6 +131,8 @@ export default function App() {
   const jump = useCallback(() => {
     const inner = charInnerRef.current
     if (!inner || inner.classList.contains('is-jumping')) return
+    unlockSfx()
+    playJump()
     inner.classList.add('is-jumping')
     window.setTimeout(() => inner.classList.remove('is-jumping'), 560)
   }, [])
@@ -167,6 +172,10 @@ export default function App() {
       if (moving !== walkingRef.current) {
         walkingRef.current = moving
         charSvgRef.current?.classList.toggle('is-walking', moving)
+      }
+      if (moving && now - lastStepRef.current >= STEP_INTERVAL) {
+        lastStepRef.current = now
+        playStep()
       }
 
       const idx = clamp(Math.floor(charX / LEVEL_W), 0, levels.length - 1)
@@ -259,6 +268,7 @@ export default function App() {
   // Geser layar (pointer / sentuhan)
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (selectedRef.current) return
+    unlockSfx()
     const target = event.target as HTMLElement
     if (target.closest('button, a, select')) return
     dragRef.current = {

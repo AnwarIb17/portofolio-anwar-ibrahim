@@ -98,22 +98,89 @@ export const categories: Category[] = [
   {
     id: 'proyek-kampus',
     title: 'Website Proyek Kampus',
-    description: 'Website yang dibuat untuk tugas, organisasi, atau kegiatan di kampus.',
+    description: 'Website dan program yang dibuat untuk tugas, praktikum, dan organisasi di kampus.',
     projects: [
       {
-        id: 'proyek-kampus-1',
-        title: 'Proyek Kampus (belum diisi)',
-        summary: 'Data proyek kampus belum diisi.',
+        id: 'web-modern-ui',
+        title: 'anwar.dev — Portofolio Pribadi (Next.js)',
+        summary:
+          'Portofolio pribadi bertema gelap dengan Next.js 16, Tailwind CSS, shadcn/ui, dan animasi Motion.',
         description: [
-          'Belum ada data proyek kampus yang bisa ditampilkan. Isi judul, penjelasan, gambar, dan tautan di src/data/projects.ts setelah datanya tersedia.',
+          'Proyek Tugas Modul 9 Praktikum Pemrograman Web 2026: eksplorasi library desain dan UI modern di Next.js 16.',
+          'Dibangun dengan TypeScript, Tailwind CSS v4, komponen shadcn/ui, animasi Motion, dan ikon Lucide React. Efek visualnya memakai gaya Aceternity UI dan Magic UI.',
         ],
         image: 'images/proyek-kampus.svg',
-        imageAlt: 'Gambar placeholder proyek kampus',
-        placeholder: true,
-        tags: ['Website', 'Kampus'],
+        imageAlt: 'Ilustrasi proyek kampus: anwar.dev portofolio pribadi',
+        placeholder: false,
+        tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Tugas praktikum'],
         links: [
-          { label: 'Demo', url: '', kind: 'demo' },
-          { label: 'Repositori', url: '', kind: 'repo' },
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/web-modern-ui',
+            kind: 'repo',
+          },
+        ],
+      },
+      {
+        id: 'crud-mahasiswa',
+        title: 'CRUD Data Mahasiswa — Express & MySQL',
+        summary: 'Aplikasi web untuk menambah, melihat, mengubah, dan menghapus data mahasiswa.',
+        description: [
+          'Aplikasi CRUD data mahasiswa dengan server Express dan database MySQL (db_kampus).',
+          'Halaman depan dibuat dengan HTML, CSS, dan JavaScript. Aplikasi dijalankan di komputer lokal dengan MySQL.',
+        ],
+        image: 'images/proyek-kampus.svg',
+        imageAlt: 'Ilustrasi proyek kampus: CRUD data mahasiswa',
+        placeholder: false,
+        tags: ['Express', 'MySQL', 'JavaScript'],
+        links: [
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/crud-mahasiswa',
+            kind: 'repo',
+          },
+        ],
+      },
+      {
+        id: 'grafkom-parkiran',
+        title: 'Simulasi Parkiran 3D — Grafika Komputer',
+        summary:
+          'Tugas Besar kelompok 3: simulasi area parkiran 3D dengan mobil yang bisa dikendalikan.',
+        description: [
+          'Tugas Besar Praktikum Grafika Komputer yang dikerjakan berkelompok oleh Kelompok 3.',
+          'Program ditulis dengan C++ dan OpenGL (GLUT). Pengguna bisa menggerakkan mobil, memutar kamera, dan menyalakan lampu di area parkiran.',
+        ],
+        image: 'images/proyek-kampus.svg',
+        imageAlt: 'Ilustrasi proyek kampus: simulasi parkiran 3D',
+        placeholder: false,
+        tags: ['C++', 'OpenGL', 'Grafika komputer', 'Tugas besar'],
+        links: [
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/TB_Prak_Grafkom_Kelompok3_parkiran',
+            kind: 'repo',
+          },
+        ],
+      },
+      {
+        id: 'lab-alat-uml',
+        title: 'Sistem Peminjaman Alat Laboratorium — Diagram UML',
+        summary:
+          'Rancangan sistem peminjaman dan pengembalian alat laboratorium dalam diagram UML.',
+        description: [
+          'Proyek praktikum perancangan sistem: memodelkan alur peminjaman alat laboratorium, mulai dari use case, skenario, activity diagram, sampai sequence diagram.',
+          'Diagram dibuat dengan draw.io dan disimpan per pertemuan di repositori.',
+        ],
+        image: 'images/proyek-kampus.svg',
+        imageAlt: 'Ilustrasi proyek kampus: diagram UML sistem peminjaman alat',
+        placeholder: false,
+        tags: ['UML', 'Perancangan sistem', 'Praktikum'],
+        links: [
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/IFRWP5149_2406017_LabAlat',
+            kind: 'repo',
+          },
         ],
       },
     ],
@@ -124,19 +191,72 @@ export const categories: Category[] = [
     description: 'Proyek digital untuk kegiatan pondok, santri, dan acara pesantren.',
     projects: [
       {
-        id: 'proyek-pondok-1',
-        title: 'Proyek Pondok (belum diisi)',
-        summary: 'Data proyek pondok belum diisi.',
+        id: 'sistem-keuangan-tajalliddin',
+        title: 'Sistem Keuangan Pondok Pesantren Tajalliddin',
+        summary:
+          'Aplikasi keuangan pondok: kas operasional, infaq, keuangan alumni, laporan, dan grafik.',
         description: [
-          'Belum ada data proyek pondok lain yang bisa ditampilkan. Undangan Isra Mi\'raj Tajalliddin ada di kategori Undangan Digital. Isi judul, penjelasan, gambar, dan tautan proyek pondok di src/data/projects.ts setelah datanya tersedia.',
+          'Aplikasi web berbasis PHP dan MySQL untuk mencatat keuangan operasional Pondok Pesantren Tajalliddin.',
+          'Fitur operasional: input infaq enam kelas, pemasukan lain, pengeluaran dengan kategori dinamis, laporan bulanan dan tahunan, serta dashboard dengan grafik.',
+          'Fitur keuangan alumni: data alumni, program atau kegiatan, pelacakan pembayaran dengan status lunas, belum lunas, atau minus, serta ekspor Excel dan PDF. Akses dilindungi login dengan session.',
         ],
         image: 'images/proyek-pondok.svg',
-        imageAlt: 'Gambar placeholder proyek pondok pesantren',
-        placeholder: true,
-        tags: ['Pesantren', 'Website'],
+        imageAlt: 'Ilustrasi proyek pondok: sistem keuangan Pondok Pesantren Tajalliddin',
+        placeholder: false,
+        tags: ['PHP', 'MySQL', 'Keuangan', 'Pesantren'],
         links: [
-          { label: 'Demo', url: '', kind: 'demo' },
-          { label: 'Repositori', url: '', kind: 'repo' },
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/SISTEM-KEUANGAN-TAJALLIDDIN',
+            kind: 'repo',
+          },
+        ],
+      },
+      {
+        id: 'web-tajalliddin',
+        title: 'Sistem Informasi Pesantren — Tajalliddin',
+        summary:
+          'Aplikasi PHP dengan tiga peran: admin, bendahara, dan guru untuk data santri, nilai, dan infaq.',
+        description: [
+          'Aplikasi web PHP untuk mengelola data Pondok Pesantren Tajalliddin dengan tiga peran pengguna.',
+          'Admin mengelola data santri dan guru, tahun ajaran, penugasan mata pelajaran, tagihan infaq, persetujuan, dan ranking. Bendahara mencatat infaq harian, impor infaq, dan rekap saldo. Guru mengisi nilai santri, impor nilai, melihat grafik perkembangan, dan rekap nilai kelas.',
+        ],
+        image: 'images/proyek-pondok.svg',
+        imageAlt: 'Ilustrasi proyek pondok: sistem informasi Tajalliddin',
+        placeholder: false,
+        tags: ['PHP', 'MySQL', 'Data santri', 'Pesantren'],
+        links: [
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/web-tajalliddin',
+            kind: 'repo',
+          },
+        ],
+      },
+      {
+        id: 'hikam-web',
+        title: 'Al-Hikam Visual — Kajian Digital Kitab Al-Hikam',
+        summary:
+          'Aplikasi web untuk membaca kajian Kitab Al-Hikam dengan teks Arab, terjemahan, dan syarah.',
+        description: [
+          'Aplikasi web interaktif untuk menyelami Kitab Al-Hikam karya Imam Ibnu Atha\'illah, dengan rujukan syarah Al-\'Allamah Ibn \'Abbad ar-Rundi dan Kitab At-Tanwir.',
+          'Berisi teks Arab berharakat, terjemahan, rincian syarah, indeks katalog dengan pencarian dan filter, pagination, serta mode gelap dan terang yang tersimpan otomatis di perangkat.',
+        ],
+        image: 'images/proyek-pondok.svg',
+        imageAlt: 'Ilustrasi proyek pondok: Al-Hikam Visual',
+        placeholder: false,
+        tags: ['Kitab', 'Kajian', 'Web', 'Pesantren'],
+        links: [
+          {
+            label: 'Buka Aplikasi',
+            url: 'https://anwarib17.github.io/HIKAM-WEB/',
+            kind: 'demo',
+          },
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/HIKAM-WEB',
+            kind: 'repo',
+          },
         ],
       },
     ],
@@ -166,7 +286,11 @@ export const categories: Category[] = [
             url: 'https://away-fotocopy-w3si1e-preview.freebuff.site',
             kind: 'demo',
           },
-          { label: 'Repositori', url: '', kind: 'repo' },
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/away-fotocopy',
+            kind: 'repo',
+          },
         ],
       },
     ],

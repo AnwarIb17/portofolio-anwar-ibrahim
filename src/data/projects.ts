@@ -191,6 +191,27 @@ export const categories: Category[] = [
     description: 'Proyek digital untuk kegiatan pondok, santri, dan acara pesantren.',
     projects: [
       {
+        id: 'keuangan-pondok-tajalidin',
+        title: 'Keuangan Pondok Tajalidin — Aplikasi PWA',
+        summary:
+          'Aplikasi keuangan pondok yang jalan tanpa internet: infak per kelas, program dan cicilan, pengeluaran, laporan PDF, dan tunggakan.',
+        description: [
+          'Aplikasi web (PWA) untuk bendahara Pondok Pesantren Tajalidin. Mencatat infak tiap kelas per bulan, program beserta peserta dan cicilannya, pengeluaran, laporan bulanan siap cetak PDF, dan daftar tunggakan.',
+          'Data tersimpan di perangkat, jadi aplikasi tetap jalan tanpa internet. Sinkronisasi antar perangkat lewat Supabase bersifat opsional. Aplikasi bisa dikunci dengan PIN dan dipasang di HP atau laptop seperti aplikasi biasa.',
+        ],
+        image: 'images/keuangan-pondok-tajalidin.webp',
+        imageAlt: 'Tampilan dashboard Keuangan Pondok Tajalidin dengan kartu saldo, infak, sisa tagihan, dan program',
+        placeholder: false,
+        tags: ['PWA', 'React', 'TypeScript', 'Keuangan'],
+        links: [
+          {
+            label: 'Repositori',
+            url: 'https://github.com/AnwarIb17/keuangan-pondok-tajalidin',
+            kind: 'repo',
+          },
+        ],
+      },
+      {
         id: 'sistem-keuangan-tajalliddin',
         title: 'Sistem Keuangan Pondok Pesantren Tajalliddin',
         summary:

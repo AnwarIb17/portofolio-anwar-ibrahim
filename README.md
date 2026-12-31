@@ -41,7 +41,7 @@ Semua teks, gambar, dan tautan ada di **`src/data/projects.ts`**.
 
 - `profile` — nama, asal, tanggal lahir, peran, perkenalan, dan kontak.
 - `categories` — daftar kategori dan proyek di dalamnya.
-- `skills` dan `skillsNote` — nama kemampuan dan angka 0–100 (tampil sebagai tanaman di Level 2).
+- `skills` — nama kemampuan dan angka 0–100 (tampil sebagai tanaman di Level 2).
 - `levels` — urutan level game, judul tiap level, dan kategori mana yang dipakai.
 - `comingSoon` — teks kartu kosong di kategori "Lain-lain".
 

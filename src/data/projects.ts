@@ -334,7 +334,6 @@ export const comingSoon = {
 // ------------------------------------------------------------
 //  SKILL (Level 2 — tampil sebagai tanaman di dunia game)
 //  Angka 0–100. Tinggi tanaman mengikuti angka ini.
-//  Angka di bawah masih PERKIRAAN karena belum ada data asli dari Anwar.
 // ------------------------------------------------------------
 export type Skill = {
   name: string
@@ -343,14 +342,14 @@ export type Skill = {
 }
 
 export const skills: Skill[] = [
-  { name: 'Desain', level: 70 },
-  { name: 'Coding', level: 80 },
-  { name: 'Undangan digital', level: 65 },
-  { name: 'Aplikasi toko', level: 60 },
+  { name: 'React', level: 80 },
+  { name: 'TypeScript', level: 75 },
+  { name: 'HTML & CSS', level: 85 },
+  { name: 'PHP & MySQL', level: 75 },
+  { name: 'Git & GitHub', level: 80 },
+  { name: 'Supabase & backend', level: 70 },
+  { name: 'PWA & mode offline', level: 75 },
 ]
-
-export const skillsNote =
-  'Angka kemampuan masih perkiraan. Sesuaikan nama skill dan angka 0–100 di src/data/projects.ts.'
 
 // ------------------------------------------------------------
 //  URUTAN LEVEL PERJALANAN GAME

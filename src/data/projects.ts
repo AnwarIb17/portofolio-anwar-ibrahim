@@ -147,299 +147,16 @@ export const categories: Category[] = [
         summary:
           'Tugas Besar kelompok 3: simulasi area parkiran 3D dengan mobil yang bisa dikendalikan.',
         description: [
-          'Tugas Besar Praktikum Grafika Komputer yang dikerjakan berkelompok oleh Kelompok 3.',
-          'Program ditulis dengan C++ dan OpenGL (GLUT). Pengguna bisa menggerakkan mobil, memutar kamera, dan menyalakan lampu di area parkiran.',
-        ],
-        image: 'images/grafkom-parkiran.webp',
-        imageAlt: 'Tampilan simulasi area parkiran 3D: mobil, bangunan, dan pohon',
-        placeholder: false,
-        tags: ['C++', 'OpenGL', 'Grafika komputer', 'Tugas besar'],
-        links: [
-          {
-            label: 'Repositori',
-            url: 'https://github.com/AnwarIb17/TB_Prak_Grafkom_Kelompok3_parkiran',
-            kind: 'repo',
-          },
-        ],
-      },
-      {
-        id: 'lab-alat-uml',
-        title: 'Sistem Peminjaman Alat Laboratorium â€” Diagram UML',
-        summary:
-          'Rancangan sistem peminjaman dan pengembalian alat laboratorium dalam diagram UML.',
-        description: [
-          'Proyek praktikum perancangan sistem: memodelkan alur peminjaman alat laboratorium, mulai dari use case, skenario, activity diagram, sampai sequence diagram.',
-          'Diagram dibuat dengan draw.io dan disimpan per pertemuan di repositori.',
-        ],
-        image: 'images/uml-alat-lab.webp',
-        imageAlt: 'Diagram kelas UML sistem peminjaman alat laboratorium',
-        placeholder: false,
-        tags: ['UML', 'Perancangan sistem', 'Praktikum'],
-        links: [
-          {
-            label: 'Repositori',
-            url: 'https://github.com/AnwarIb17/IFRWP5149_2406017_LabAlat',
-            kind: 'repo',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'proyek-pondok',
-    title: 'Proyek Pondok Pesantren',
-    description: 'Proyek digital untuk kegiatan pondok, santri, dan acara pesantren.',
-    projects: [
-      {
-        id: 'keuangan-pondok-tajalidin',
-        title: 'Keuangan Pondok Tajalidin â€” Aplikasi PWA',
-        summary:
-          'Aplikasi keuangan pondok yang jalan tanpa internet: infak per kelas, program dan cicilan, pengeluaran, laporan PDF, dan tunggakan.',
-        description: [
-          'Aplikasi web (PWA) untuk bendahara Pondok Pesantren Tajalidin. Mencatat infak tiap kelas per bulan, program beserta peserta dan cicilannya, pengeluaran, laporan bulanan siap cetak PDF, dan daftar tunggakan.',
-          'Data tersimpan di perangkat, jadi aplikasi tetap jalan tanpa internet. Sinkronisasi antar perangkat lewat Supabase bersifat opsional. Aplikasi bisa dikunci dengan PIN dan dipasang di HP atau laptop seperti aplikasi biasa.',
-        ],
-        image: 'images/keuangan-pondok-tajalidin.webp',
-        imageAlt: 'Tampilan dashboard Keuangan Pondok Tajalidin dengan kartu saldo, infak, sisa tagihan, dan program',
-        placeholder: false,
-        tags: ['PWA', 'React', 'TypeScript', 'Keuangan'],
-        links: [
-          {
-            label: 'Repositori',
-            url: 'https://github.com/AnwarIb17/keuangan-pondok-tajalidin',
-            kind: 'repo',
-          },
-        ],
-      },
-      {
-        id: 'sistem-keuangan-tajalliddin',
-        title: 'Sistem Keuangan Pondok Pesantren Tajalliddin',
-        summary:
-          'Aplikasi keuangan pondok: kas operasional, infaq, keuangan alumni, laporan, dan grafik.',
-        description: [
-          'Aplikasi web berbasis PHP dan MySQL untuk mencatat keuangan operasional Pondok Pesantren Tajalliddin.',
-          'Fitur operasional: input infaq enam kelas, pemasukan lain, pengeluaran dengan kategori dinamis, laporan bulanan dan tahunan, serta dashboard dengan grafik.',
-          'Fitur keuangan alumni: data alumni, program atau kegiatan, pelacakan pembayaran dengan status lunas, belum lunas, atau minus, serta ekspor Excel dan PDF. Akses dilindungi login dengan session.',
-        ],
-        image: 'images/keuangan-tajalliddin.webp',
-        imageAlt: 'Tampilan dashboard Pondok Keuangan dengan kartu ringkasan dan grafik',
-        placeholder: false,
-        tags: ['PHP', 'MySQL', 'Keuangan', 'Pesantren'],
-        links: [
-          {
-            label: 'Repositori',
-            url: 'https://github.com/AnwarIb17/SISTEM-KEUANGAN-TAJALLIDDIN',
-            kind: 'repo',
-          },
-        ],
-      },
-      {
-        id: 'web-tajalliddin',
-        title: 'Sistem Informasi Pesantren â€” Tajalliddin',
-        summary:
-          'Aplikasi PHP dengan tiga peran: admin, bendahara, dan guru untuk data santri, nilai, dan infaq.',
-        description: [
-          'Aplikasi web PHP untuk mengelola data Pondok Pesantren Tajalliddin dengan tiga peran pengguna.',
-          'Admin mengelola data santri dan guru, tahun ajaran, penugasan mata pelajaran, tagihan infaq, persetujuan, dan ranking. Bendahara mencatat infaq harian, impor infaq, dan rekap saldo. Guru mengisi nilai santri, impor nilai, melihat grafik perkembangan, dan rekap nilai kelas.',
-        ],
-        image: 'images/web-tajalliddin.webp',
-        imageAlt: 'Tampilan halaman login PP. Tajalliddin',
-        placeholder: false,
-        tags: ['PHP', 'MySQL', 'Data santri', 'Pesantren'],
-        links: [
-          {
-            label: 'Repositori',
-            url: 'https://github.com/AnwarIb17/web-tajalliddin',
-            kind: 'repo',
-          },
-        ],
-      },
-      {
-        id: 'hikam-web',
-        title: 'Al-Hikam Visual â€” Kajian Digital Kitab Al-Hikam',
-        summary:
-          'Aplikasi web untuk membaca kajian Kitab Al-Hikam dengan teks Arab, terjemahan, dan syarah.',
-        description: [
-          'Aplikasi web interaktif untuk menyelami Kitab Al-Hikam karya Imam Ibnu Atha\'illah, dengan rujukan syarah Al-\'Allamah Ibn \'Abbad ar-Rundi dan Kitab At-Tanwir.',
-          'Berisi teks Arab berharakat, terjemahan, rincian syarah, indeks katalog dengan pencarian dan filter, pagination, serta mode gelap dan terang yang tersimpan otomatis di perangkat.',
-        ],
-        image: 'images/hikam-web.webp',
-        imageAlt: 'Tampilan beranda Al-Hikam Visual dengan judul kajian dan daftar hikmah',
-        placeholder: false,
-        tags: ['Kitab', 'Kajian', 'Web', 'Pesantren'],
-        links: [
-          {
-            label: 'Buka Aplikasi',
-            url: 'https://anwarib17.github.io/HIKAM-WEB/',
-            kind: 'demo',
-          },
-          {
-            label: 'Repositori',
-            url: 'https://github.com/AnwarIb17/HIKAM-WEB',
-            kind: 'repo',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'kasir-toko',
-    title: 'Aplikasi Kasir & Toko',
-    description:
-      'Aplikasi untuk mencatat transaksi, produk, dan kebutuhan operasional toko.',
-    projects: [
-      {
-        id: 'away-fotocopy',
-        title: 'Away Fotocopy â€” Toko ATK & Fotocopy',
-        summary:
-          'Aplikasi toko ATK & fotocopy: kasir, stok, barcode, kategori, pelanggan, utang, laporan, dan alur kas.',
-        description: [
-          'Aplikasi toko untuk Away Fotocopy, usaha ATK dan fotocopy. Fiturnya antara lain kasir, stok barang, barcode, kategori, pelanggan, utang, laporan, dan alur kas.',
-          'Data tersimpan otomatis di server dan di perangkat. Aplikasi tetap bisa dipakai saat internet putus, dan bisa dipasang di layar utama HP seperti aplikasi biasa.',
-        ],
-        image: 'images/away-fotocopy.jpg',
-        imageAlt: 'Tampilan halaman masuk aplikasi Away Fotocopy â€” Toko ATK & Fotocopy',
-        placeholder: false,
-        tags: ['Toko', 'Kasir', 'Fotokopi', 'ATK'],
-        links: [
-          {
-            label: 'Buka Aplikasi',
-            url: 'https://away-fotocopy-w3si1e-preview.freebuff.site',
-            kind: 'demo',
-          },
-          {
-            label: 'Repositori',
-            url: 'https://github.com/AnwarIb17/away-fotocopy',
-            kind: 'repo',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'lain-lain',
-    title: 'Lain-lain',
-    description:
-      'Ruang untuk proyek tambahan ke depan, di luar empat kategori di atas.',
-    projects: [],
-  },
-]
-
-/** Data teks untuk kartu "proyek berikutnya" di kategori Lain-lain. */
-export const comingSoon = {
-  title: 'Ruang untuk proyek berikutnya',
-  text: 'Proyek baru bisa ditambahkan kapan saja. Buka src/data/projects.ts, lalu tambahkan proyek ke daftar kategori "Lain-lain".',
-}
-
-// ------------------------------------------------------------
-//  SKILL (Level 2 â€” tampil sebagai tanaman di dunia game)
-//  Angka 0â€“100. Tinggi tanaman mengikuti angka ini.
-// ------------------------------------------------------------
-export type Skill = {
-  name: string
-  /** Kemampuan 0â€“100. */
-  level: number
-}
-
-export const skills: Skill[] = [
-  { name: 'React', level: 80 },
-  { name: 'TypeScript', level: 75 },
-  { name: 'HTML & CSS', level: 85 },
-  { name: 'PHP & MySQL', level: 75 },
-  { name: 'Git & GitHub', level: 80 },
-  { name: 'Supabase & backend', level: 70 },
-  { name: 'PWA & mode offline', level: 75 },
-]
-
-// ------------------------------------------------------------
-//  URUTAN LEVEL PERJALANAN GAME
-//  - kind: 'intro' | 'skills' | 'projects' | 'bonus' | 'contact'
-//  - projects / bonus memakai categoryId dari daftar categories di atas.
-//  - bonus: true = tidak diberi nomor level.
-// ------------------------------------------------------------
-export type LevelKind = 'intro' | 'skills' | 'projects' | 'bonus' | 'contact'
-
-export type Level = {
-  id: string
-  title: string
-  heading: string
-  subtitle: string
-  /** Emoji kecil untuk menu peta level. */
-  icon: string
-  kind: LevelKind
-  categoryId?: string
-  bonus?: boolean
-}
-
-export const levels: Level[] = [
-  {
-    id: 'intro',
-    title: 'Perkenalan Diri',
-    heading: 'Halo, saya Anwar Ibrahim',
-    subtitle: 'Kenalan dulu, yuk. Jalan ke kanan untuk memulai perjalanan.',
-    icon: 'ğŸ‘‹',
-    kind: 'intro',
-  },
-  {
-    id: 'skills',
-    title: 'Skill',
-    heading: 'Tanaman Kemampuan',
-    subtitle: 'Makin tinggi tanamannya, makin mahir kemampuannya.',
-    icon: 'ğŸŒ±',
-    kind: 'skills',
-  },
-  {
-    id: 'level-kampus',
-    title: 'Proyek Kampus',
-    heading: 'Website Proyek Kampus',
-    subtitle: 'Website untuk tugas, organisasi, atau kegiatan kampus.',
-    icon: 'ğŸ“',
-    kind: 'projects',
-    categoryId: 'proyek-kampus',
-  },
-  {
-    id: 'level-undangan',
-    title: 'Undangan Digital',
-    heading: 'Undangan Digital',
-    subtitle: 'Undangan online yang bisa dibuka lewat tautan di HP.',
-    icon: 'ğŸ’Œ',
-    kind: 'projects',
-    categoryId: 'undangan-digital',
-  },
-  {
-    id: 'level-pondok',
-    title: 'Proyek Pondok',
-    heading: 'Proyek Pondok Pesantren',
-    subtitle: 'Proyek digital untuk kegiatan pondok dan santri.',
-    icon: 'ğŸ•Œ',
-    kind: 'projects',
-    categoryId: 'proyek-pondok',
-  },
-  {
-    id: 'level-kasir',
-    title: 'Kasir & Toko',
-    heading: 'Aplikasi Kasir & Toko',
-    subtitle: 'Aplikasi untuk mencatat transaksi, produk, dan kebutuhan toko.',
-    icon: 'ğŸ›’',
-    kind: 'projects',
-    categoryId: 'kasir-toko',
-  },
-  {
-    id: 'bonus-lain',
-    title: 'Lain-lain',
-    heading: 'Zona Bonus: Lain-lain',
-    subtitle: 'Ruang untuk proyek tambahan ke depan.',
-    icon: 'â­',
-    kind: 'bonus',
-    categoryId: 'lain-lain',
-    bonus: true,
-  },
-  {
-    id: 'contact',
-    title: 'Kontak',
-    heading: 'Mari Terhubung',
-    subtitle: 'Ada proyek atau ingin menyapa? Hubungi saya lewat salah satu kanal ini.',
-    icon: 'ğŸ“¬',
-    kind: 'contact',
-  },
-]
+          'Tugas Besar Praktikum Grafika Komputer yang dikÄ™\˜Z˜ZØ[ˆ™\šÙ[Û\ÚÈÛZÙ[Û\ÚÈË‰Ëˆ	Ô›ÙÜ˜[H][\È[™Ø[ˆÊÊÈ[ˆÜ[‘Ó
+ÓU
+Kˆ[™Ùİ[˜Hš\ØHY[™ÙÙ\˜ZÚØ[ˆ[Øš[Y[]]\ˆØ[Y\˜K[ˆY[X[ZØ[ˆ[\HH\™XH\šÚ\˜[‹‰ËˆKˆ[XYÙNˆ	Ú[XYÙ\ËÙÜ˜YšÛÛK\\šÚ\˜[‹ÙXœ	Ëˆ[XYÙP[ˆ	Õ[\[[ˆÚ[][\ÚH\™XH\šÚ\˜[ˆÑˆ[Øš[˜[™İ[˜[‹[ˆÚÛ‰ËˆXÙZÛ\ˆ˜[ÙKˆYÜÎˆÉĞÊÊÉË	ÓÜ[‘Ó	Ë	ÑÜ˜YšZØHÛÛ\]\‰Ë	ÕYØ\È™\Ø\‰×Kˆ[šÜÎˆÂˆÂˆX™[ˆ	Ô™\ÜÚ]ÜšIËˆ\›ˆ	ÚÎ‹ËÙÚ]X‹˜ÛÛKĞ[Ø\’XŒMËÕ—Ô˜Z×ÑÜ˜YšÛÛWÒÙ[Û\ÚÌ×Ü\šÚ\˜[‰ËˆÚ[™ˆ	Ü™\ÉËˆKˆKˆKˆÂˆYˆ	ÛX‹X[]][[	Ëˆ]Nˆ	ÔÚ\İ[H[Z[š˜[X[ˆ[]X›Ü˜]Üš][H8 %XYÜ˜[HSS	Ëˆİ[[X\N‚ˆ	Ô˜[˜Ø[™Ø[ˆÚ\İ[H[Z[š˜[X[ˆ[ˆ[™Ù[X˜[X[ˆ[]X›Ü˜]Üš][H[[HXYÜ˜[HSS‰Ëˆ\ØÜš\[ÛˆÂˆ	Ô›ŞYZÈ˜ZİZİ[H\˜[˜Ø[™Ø[ˆÚ\İ[NˆY[[Ù[Ø[ˆ[\ˆ[Z[š˜[X[ˆ[]X›Ü˜]Üš][K][ZH\šH\ÙHØ\ÙKÚÙ[˜\š[ËXİ]š]HXYÜ˜[KØ[\ZHÙ\]Y[˜ÙHXYÜ˜[K‰Ëˆ	ÑXYÜ˜[HXX][™Ø[ˆ˜]Ëš[È[ˆ\Ú[\[ˆ\ˆ\[]X[ˆH™\ÜÚ]ÜšK‰ËˆKˆ[XYÙNˆ	Ú[XYÙ\Ëİ[[X[][X‹ÙXœ	Ëˆ[XYÙP[ˆ	ÑXYÜ˜[HÙ[\ÈSSÚ\İ[H[Z[š˜[X[ˆ[]X›Ü˜]Üš][IËˆXÙZÛ\ˆ˜[ÙKˆYÜÎˆÉÕSS	Ë	Ô\˜[˜Ø[™Ø[ˆÚ\İ[IË	Ô˜ZİZİ[I×Kˆ[šÜÎˆÂˆÂˆX™[ˆ	Ô™\ÜÚ]ÜšIËˆ\›ˆ	ÚÎ‹ËÙÚ]X‹˜ÛÛKĞ[Ø\’XŒMËÒQ”•ÔLMWÌŒM×ÓX[]	ËˆÚ[™ˆ	Ü™\ÉËˆKˆKˆKˆKˆKˆÂˆYˆ	Ü›ŞYZË\Û™ÚÉËˆ]Nˆ	Ô›ŞYZÈÛ™ÚÈ\Ø[™[‰Ëˆ\ØÜš\[Ûˆ	Ô›ŞYZÈYÚ][[ZÈÙYÚX][ˆÛ™ÚËØ[šK[ˆXØ\˜H\Ø[™[‹‰Ëˆ›Ú™XİÎˆÂˆÂˆYˆ	ÚÙ]X[™Ø[‹\Û™ÚË]Z˜[Y[‰Ëˆ]Nˆ	ÒÙ]X[™Ø[ˆÛ™ÚÈZ˜[Y[ˆ8 %\ZØ\ÚHĞIËˆİ[[X\N‚ˆ	Ğ\ZØ\ÚHÙ]X[™Ø[ˆÛ™ÚÈX[™È˜[[ˆ[œH[\›™]ˆ[™˜ZÈ\ˆÙ[\Ë›ÙÜ˜[H[ˆÚXÚ[[‹[™Ù[X\˜[‹\Ü˜[ˆ‹[ˆ[™ÙØZØ[‹‰Ëˆ\ØÜš\[ÛˆÂˆ	Ğ\ZØ\ÚHÙXˆ
+ĞJH[ZÈ™[™Z\˜HÛ™ÚÈ\Ø[™[ˆZ˜[Y[‹ˆY[˜Ø]][™˜ZÈX\Ù[\È\ˆ[[‹›ÙÜ˜[H™\Ù\H\Ù\™H[ˆÚXÚ[[›XK[™Ù[X\˜[‹\Ü˜[ˆ[[˜[ˆÚX\Ù]ZÈ‹[ˆY\ˆ[™ÙØZØ[‹‰Ëˆ	Ñ]H\œÚ[\[ˆH\˜[™ÚØ]˜YH\ZØ\ÚH]\˜[[ˆ[œH[\›™]ˆÚ[šÜ›Ûš\Ø\ÚH[\ˆ\˜[™ÚØ]]Ø]İ\X˜\ÙH™\œÚY˜]ÜÚ[Û˜[ˆ\ZØ\ÚHš\ØHZİ[˜ÚH[™Ø[ˆSˆ[ˆ\\Ø[™ÈH]]H\ÜÙ\\H\ZØ\ÚHšX\ØK‰ËˆKˆ[XYÙNˆ	Ú[XYÙ\ËÚÙ]X[™Ø[‹\Û™ÚË]Z˜[Y[‹ÙXœ	Ëˆ[XYÙP[ˆ	Õ[\[[ˆ\Ú›Ø\™Ù]X[™Ø[ˆÛ™ÚÈZ˜[Y[ˆ[™Ø[ˆØ\HØ[Ë[™˜ZËÚ\ØHYÚZ[‹[ˆ›ÙÜ˜[IËˆXÙZÛ\ˆ˜[ÙKˆYÜÎˆÉÔĞIË	Ô™XXİ	Ë	Õ\TØÜš\	Ë	ÒÙ]X[™Ø[‰×Kˆ[šÜÎˆÂˆÂˆX™[ˆ	ĞZØH\ZØ\ÚIËˆ\›ˆ	ÚÎ‹ËØ[Ø\šXŒMË™Ú]X‹š[ËÚÙ]X[™Ø[‹\Û™ÚË]Z˜[Y[‹ÉËˆÚ[™ˆ	Ù[[ÉËˆKˆÂˆX™[ˆ	Ô™\ÜÚ]ÜšIËˆ\›ˆ	ÚÎ‹ËÙÚ]X‹˜ÛÛKĞ[Ø\’XŒMËÚÙ]X[™Ø[‹\Û™ÚË]Z˜[Y[‰ËˆÚ[™ˆ	Ü™\ÉËˆKˆKˆKˆÂˆYˆ	ÜÚ\İ[KZÙ]X[™Ø[‹]Z˜[Y[‰Ëˆ]Nˆ	ÔÚ\İ[HÙ]X[™Ø[ˆÛ™ÚÈ\Ø[™[ˆZ˜[Y[‰Ëˆİ[[X\N‚ˆ	Ğ\ZØ\ÚHÙ]X[™Ø[ˆÛ™ÚÎˆØ\ÈÜ\˜\Ú[Û˜[[™˜\KÙ]X[™Ø[ˆ[[[šK\Ü˜[‹[ˆÜ˜YšZË‰Ëˆ\ØÜš\[ÛˆÂˆ	Ğ\ZØ\ÚHÙXˆ™\˜˜\Ú\È[ˆ^TÔS[ZÈY[˜Ø]]Ù]X[™Ø[ˆÜ\˜\Ú[Û˜[Û™ÚÈ\Ø[™[ˆZ˜[Y[‹‰Ëˆ	Ñš]\ˆÜ\˜\Ú[Û˜[ˆ[œ][™˜\H[˜[HÙ[\Ë[X\İZØ[ˆZ[‹[™Ù[X\˜[ˆ[™Ø[ˆØ]YÛÜšH[˜[Z\Ë\Ü˜[ˆ[[˜[ˆ[ˆZ[˜[‹Ù\H\Ú›Ø\™[™Ø[ˆÜ˜YšZË‰Ëˆ	Ñš]\ˆÙ]X[™Ø[ˆ[[[šNˆ]H[[[šK›ÙÜ˜[H]]HÙYÚX][‹[XØZØ[ˆ[X˜^X\˜[ˆ[™Ø[ˆİ]\È[˜\Ë™[[H[˜\Ë]]HZ[\ËÙ\HZÜÜÜˆ^Ù[[ˆ‹ˆZÜÙ\È[[™[™ÚHÙÚ[ˆ[™Ø[ˆÙ\ÜÚ[Û‹‰ËˆKˆ[XYÙNˆ	Ú[XYÙ\ËÚÙ]X[™Ø[‹]Z˜[Y[‹ÙXœ	Ëˆ[XYÙP[ˆ	Õ[\[[ˆ\Ú›Ø\™Û™ÚÈÙ]X[™Ø[ˆ[™Ø[ˆØ\Hš[™ÚØ\Ø[ˆ[ˆÜ˜YšZÉËˆXÙZÛ\ˆ˜[ÙKˆYÜÎˆÉÔ	Ë	Ó^TÔS	Ë	ÒÙ]X[™Ø[‰Ë	Ô\Ø[™[‰×Kˆ[šÜÎˆÂˆÂˆX™[ˆ	Ô™\ÜÚ]ÜšIËˆ\›ˆ	ÚÎ‹ËÙÚ]X‹˜ÛÛKĞ[Ø\’XŒMËÔÒTÕSKRÑUPS‘ĞS‹URSQS‰ËˆÚ[™ˆ	Ü™\ÉËˆKˆKˆKˆÂˆYˆ	İÙX‹]Z˜[Y[‰Ëˆ]Nˆ	ÔÚ\İ[H[™›Ü›X\ÚH\Ø[™[ˆ8 %Z˜[Y[‰Ëˆİ[[X\N‚ˆ	Ğ\ZØ\ÚH[™Ø[ˆYØH\˜[ˆYZ[‹™[™Z\˜K[ˆİ\H[ZÈ]HØ[šKš[ZK[ˆ[™˜\K‰Ëˆ\ØÜš\[ÛˆÂˆ	Ğ\ZØ\ÚHÙXˆ[ZÈY[™Ù[ÛH]HÛ™ÚÈ\Ø[™[ˆZ˜[Y[ˆ[™Ø[ˆYØH\˜[ˆ[™Ùİ[˜K‰Ëˆ	ĞYZ[ˆY[™Ù[ÛH]HØ[šH[ˆİ\KZ[ˆZ˜\˜[‹[YØ\Ø[ˆX]H[Z˜\˜[‹YÚZ[ˆ[™˜\K\œÙ]ZX[‹[ˆ˜[šÚ[™Ëˆ™[™Z\˜HY[˜Ø]][™˜\H\šX[‹[\Üˆ[™˜\K[ˆ™ZØ\Ø[Ëˆİ\HY[™Ú\ÚHš[ZHØ[šK[\Üˆš[ZKY[Z]Ü˜YšZÈ\šÙ[X˜[™Ø[‹[ˆ™ZØ\š[ZHÙ[\Ë‰ËˆKˆ[XYÙNˆ	Ú[XYÙ\ËİÙX‹]Z˜[Y[‹ÙXœ	Ëˆ[XYÙP[ˆ	Õ[\[[ˆ[[X[ˆÙÚ[ˆˆZ˜[Y[‰ËˆXÙZÛ\ˆ˜[ÙKˆYÜÎˆÉÔ	Ë	Ó^TÔS	Ë	Ñ]HØ[šIË	Ô\Ø[™[‰×Kˆ[šÜÎˆÂˆÂˆX™[ˆ	Ô™\ÜÚ]ÜšIËˆ\›ˆ	ÚÎ‹ËÙÚ]X‹˜ÛÛKĞ[Ø\’XŒMËİÙX‹]Z˜[Y[‰ËˆÚ[™ˆ	Ü™\ÉËˆKˆKˆKˆÂˆYˆ	ÚZØ[K]ÙX‰Ëˆ]Nˆ	Ğ[RZØ[Hš\İX[8 %ØZšX[ˆYÚ][Ú]Xˆ[RZØ[IËˆİ[[X\N‚ˆ	Ğ\ZØ\ÚHÙXˆ[ZÈY[X˜XØHØZšX[ˆÚ]Xˆ[RZØ[H[™Ø[ˆZÜÈ\˜X‹\š™[XZ[‹[ˆŞX\˜Z‰Ëˆ\ØÜš\[ÛˆÂˆ	Ğ\ZØ\ÚHÙXˆ[\˜ZİYˆ[ZÈY[Y[[ZHÚ]Xˆ[RZØ[HØ\XH[X[HX›H]W	Ú[Z[™Ø[ˆZZØ[ˆŞX\˜Z[W	Ğ[[XZX›ˆ	ĞX˜˜Y\‹T[™H[ˆÚ]Xˆ]U[Ú\‹‰Ëˆ	Ğ™\š\ÚHZÜÈ\˜Xˆ™\š\˜ZØ]\š™[XZ[‹š[˜ÚX[ˆŞX\˜Z[™ZÜÈØ][ÙÈ[™Ø[ˆ[˜Ø\šX[ˆ[ˆš[\‹YÚ[˜][Û‹Ù\H[ÙHÙ[\[ˆ\˜[™ÈX[™È\œÚ[\[ˆİÛX]\ÈH\˜[™ÚØ]‰ËˆKˆ[XYÙNˆ	Ú[XYÙ\ËÚZØ[K]ÙX‹ÙXœ	Ëˆ[XYÙP[ˆ	Õ[\[[ˆ™\˜[™H[RZØ[Hš\İX[[™Ø[ˆY[ØZšX[ˆ[ˆY\ˆZÛXZ	ËˆXÙZÛ\ˆ˜[ÙKˆYÜÎˆÉÒÚ]X‰Ë	ÒØZšX[‰Ë	ÕÙX‰Ë	Ô\Ø[™[‰×Kˆ[šÜÎˆÂˆÂˆX™[ˆ	ĞZØH\ZØ\ÚIËˆ\›ˆ	ÚÎ‹ËØ[Ø\šXŒMË™Ú]X‹š[ËÒRĞSKUÑP‹ÉËˆÚ[™ˆ	Ù[[ÉËˆKˆÂˆX™[ˆ	Ô™\ÜÚ]ÜšIËˆ\›ˆ	ÚÎ‹ËÙÚ]X‹˜ÛÛKĞ[Ø\’XŒMËÒRĞSKUÑP‰ËˆÚ[™ˆ	Ü™\ÉËˆKˆKˆKˆÂˆYˆ	Ûš[ZK\Ø[šIËˆ]Nˆ	Ğ\ZØ\ÚHš[ZHØ[šIËˆİ[[X\N‚ˆ	Ğ\ZØ\ÚHÙXˆ™XXİ
+È\TØÜš\
+š]JH[ZÈ[œ][ˆ\›İ˜[š[ZHØ[šHHÛ™ÚÈ\Ø[™[ˆZ˜[Y[‹[™Ø[ˆ\˜[ˆYZ[‹İ\KØ[HÙ[\Ë[ˆ[\[˜[‹‰Ëˆ\ØÜš\[ÛˆÂˆ	Ğ\ZØ\ÚHÙXˆ™XXİ
+È\TØÜš\
+š]JH[ZÈ[œ][ˆ\›İ˜[š[ZHØ[šHHÛ™ÚÈ\Ø[™[ˆZ˜[Y[‹ˆY[™Zİ[™È\˜[ˆYZ[‹İ\KØ[HÙ[\Ë[ˆ[\[˜[ˆÛ™Ü‹‰Ëˆ	Ñİ\HY[™Ú[œ]š[ZH\ˆX]H[Z˜\˜[ˆ\ˆ[[ÈYZ[ˆ[ˆØ[HÙ[\ÈY[Y]ZZKˆ[[™ÚØ\H]HØ[šK\›Z[X[ˆ\X˜Z[ˆš[ZK˜[šÚ[™ËZ[ˆZ˜\˜[‹Ù[\È	ˆX\[[Y]X[ˆİ\KZİ[ˆ[™Ùİ[˜K[ˆ]Y]ÙÈ
+š]Ø^X]\X˜Z[ŠK‰Ëˆ	Ñ]HY[XZØZHİ\X˜\ÙK[™Ø[ˆ[ÙH[[ÈÚØ[X[™È\œÚ[\[ˆHœ›İÜÙ\ˆ[™İ[š[™Ë‰Ëˆ	Õ[\[[ˆZ˜]H[Y\˜[Ø\H]Z[][ˆ˜]šYØ\ÚH˜]ØZH‰ËˆKˆ[XYÙNˆ	Ú[XYÙ\ËÛš[ZK\Ø[šKšœÉËˆ[XYÙP[ˆ	Õ[\[[ˆ\Ú›Ø\™\ZØ\ÚHš[ZHØ[šH[™Ø[ˆY[H[ˆš[™ÚØ\Ø[ˆYZ[‰ËˆXÙZÛ\ˆ˜[ÙKˆYÜÎˆÉÔ™XXİ	Ë	Õ\TØÜš\	Ë	Õš]IË	Ôİ\X˜\ÙI×Kˆ[šÜÎˆÂˆÂˆX™[ˆ	ĞZØH\ZØ\ÚIËˆ\›ˆ	ÚÎ‹ËØ[Ø\šXŒMË™Ú]X‹š[ËÛš[ZK\Ø[šKÉËˆÚ[™ˆ	Ù[[ÉËˆKˆÂˆX™[ˆ	Ô™\ÜÚ]ÜšIËˆ\›ˆ	ÚÎ‹ËÙÚ]X‹˜ÛÛKĞ[Ø\’XŒMËÛš[ZK\Ø[šIËˆÚ[™ˆ	Ü™\ÉËˆKˆKˆKˆKˆKˆÂˆYˆ	ÚØ\Ú\‹]ÚÛÉËˆ]Nˆ	Ğ\ZØ\ÚHØ\Ú\ˆ	ˆÚÛÉËˆ\ØÜš\[Û‚ˆ	Ğ\ZØ\ÚH[ZÈY[˜Ø]]˜[œØZÜÚK›ÙZË[ˆÙX]Z[ˆÜ\˜\Ú[Û˜[ÚÛË‰Ëˆ›Ú™XİÎˆÂˆÂˆYˆ	Ø]Ø^KY›İØÛÜIËˆ]Nˆ	Ğ]Ø^H›İØÛÜH8 %ÚÛÈUÈ	ˆ›İØÛÜIËˆİ[[X\N‚ˆ	Ğ\ZØ\ÚHØ\Ú\ˆÚÛÈUÈ	ˆ›İØÛÜNˆØ\Ú\‹˜[œØZÜÚK˜\˜[™È[ˆ˜\ØKİÚËØ]YÛÜšK[\ˆØ\Ë\Ü˜[‹[[™ÙØ[ˆ[ˆ][™ËØY[™Ø[‹Ù[ÛH[™Ùİ[˜K[ÙH[]H˜XØK\ØZ˜K[ˆš\ØH\ZØZHÙ™›[™K‰Ëˆ\ØÜš\[ÛˆÂˆ	Ğ\ZØ\ÚHØ\Ú\ˆÚÛÈ[ZÈ]Ø^H›İØÛÜK\ØZHUÈ[ˆ›İØÛÜKˆš]\›XH[\˜HZ[ˆØ\Ú\ˆ[ˆ˜[œØZÜÚK˜\˜[™È[ˆ˜\ØKİÚËØ]YÛÜšK[\ˆØ\Ë\Ü˜[‹[[™ÙØ[ˆ[ˆ][™ËØY[™Ø[ˆ]KÙ[ÛH[™Ùİ[˜KÙ\H[ÙH[]H˜XØK\ØZ˜Kˆ\ZØ\ÚHš\ØH\ZØZHÙ™›[™K‰Ëˆ	ÑH™\œÚH[[ÈX›ZË]H\œÚ[\[ˆHœ›İÜÙ\ˆ[™İ[š[™È[ˆ\œÙYXH]HÛÛÚ‰ËˆKˆ[XYÙNˆ	Ú[XYÙ\ËØ]Ø^KY›İØÛÜKšœÉËˆ[XYÙP[ˆ	Õ[\[[ˆ[[X[ˆX\İZÈ\ZØ\ÚH]Ø^H›İØÛÜH8 %ÚÛÈUÈ	ˆ›İØÛÜIËˆXÙZÛ\ˆ˜[ÙKˆYÜÎˆÉÕÚÛÉË	ÒØ\Ú\‰Ë	Ñ›İÚÛÜIË	ĞUÉ×Kˆ[šÜÎˆÂˆÂˆX™[ˆ	ĞZØH\ZØ\ÚIËˆ\›ˆ	ÚÎ‹ËØ[Ø\šXŒMË™Ú]X‹š[ËØ]Ø^KY›İØÛÜKX\ÉËˆÚ[™ˆ	Ù[[ÉËˆKˆÂˆX™[ˆ	Ô™\ÜÚ]ÜšIËˆ\›ˆ	ÚÎ‹ËÙÚ]X‹˜ÛÛKĞ[Ø\’XŒMËØ]Ø^KY›İØÛÜKX\	ËˆÚ[™ˆ	Ü™\ÉËˆKˆKˆKˆKˆKˆÂˆYˆ	ÛZ[‹[Z[‰Ëˆ]Nˆ	ÓZ[‹[Z[‰Ëˆ\ØÜš\[Û‚ˆ	ÔX[™È[ZÈ›ŞYZÈ[X˜Z[ˆÙH\[‹HX\ˆ[\]Ø]YÛÜšHH]\Ë‰Ëˆ›Ú™XİÎˆ×KˆK—B‚‹ÊŠˆ]HZÜÈ[ZÈØ\Hœ›ŞYZÈ™\šZİ]XHˆHØ]YÛÜšHZ[‹[Z[‹ˆ
+‹Â™^ÜÛÛœİÛÛZ[™ÔÛÛÛˆHÂˆ]Nˆ	ÔX[™È[ZÈ›ŞYZÈ™\šZİ]XIËˆ^ˆ	Ô›ŞYZÈ˜\Hš\ØH][X˜ZØ[ˆØ\[ˆØZ˜KˆZØHÜ˜ËÙ]KÜ›Ú™XİËË[H[X˜ZØ[ˆ›ŞYZÈÙHY\ˆØ]YÛÜšH“Z[‹[Z[ˆ‹‰ËŸB‚‹ËÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‹ËÈÒÒS
+]™[ˆ8 %[\[ÙX˜YØZH[˜[X[ˆH[šXHØ[YJB‹ËÈ[™ÚØH8 $ÌLˆ[™ÙÚH[˜[X[ˆY[™ÚZİ]H[™ÚØH[šK‚‹ËÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB™^Ü\HÚÚ[HÂˆ˜[YNˆİš[™ÂˆÊŠˆÙ[X[\X[ˆ8 $ÌLˆ
+‹Âˆ]™[ˆ[X™\‚ŸB‚™^ÜÛÛœİÚÚ[ÎˆÚÚ[×HHÂˆÈ˜[YNˆ	Ô™XXİ	Ë]™[ˆKˆÈ˜[YNˆ	Õ\TØÜš\	Ë]™[ˆÍHKˆÈ˜[YNˆ	ÒS	ˆÔÔÉË]™[ˆHKˆÈ˜[YNˆ	Ô	ˆ^TÔS	Ë]™[ˆÍHKˆÈ˜[YNˆ	ÑÚ]	ˆÚ]X‰Ë]™[ˆKˆÈ˜[YNˆ	Ôİ\X˜\ÙH	ˆ˜XÚÙ[™	Ë]™[ˆÌKˆÈ˜[YNˆ	ÔĞH	ˆ[ÙHÙ™›[™IË]™[ˆÍHK—B‚‹ËÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‹ËÈT•USˆU‘ST’SSSˆĞSQB‹ËÈHÚ[™ˆ	Ú[›ÉÈ	ÜÚÚ[ÉÈ	Ü›Ú™XİÉÈ	Ø›Û\ÉÈ	ØÛÛXİ	Â‹ËÈH›Ú™XİÈÈ›Û\ÈY[XZØZHØ]YÛÜRY\šHY\ˆØ]YÛÜšY\ÈH]\Ë‚‹ËÈH›Û\ÎˆYHHYZÈX™\šH›Û[Üˆ]™[‚‹ËÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB™^Ü\H]™[Ú[™H	Ú[›ÉÈ	ÜÚÚ[ÉÈ	Ü›Ú™XİÉÈ	Ø›Û\ÉÈ	ØÛÛXİ	Â‚™^Ü\H]™[HÂˆYˆİš[™Âˆ]Nˆİš[™ÂˆXY[™Îˆİš[™ÂˆİX]Nˆİš[™ÂˆÊŠˆ[[ÚšHÙXÚ[[ZÈY[H]H]™[ˆ
+‹ÂˆXÛÛˆİš[™ÂˆÚ[™ˆ]™[Ú[™ˆØ]YÛÜRYÎˆİš[™Âˆ›Û\ÏÎˆ›ÛÛX[‚ŸB‚™^ÜÛÛœİ]™[Îˆ]™[×HHÂˆÂˆYˆ	Ú[›ÉËˆ]Nˆ	Ô\šÙ[˜[[ˆ\šIËˆXY[™Îˆ	Ò[ËØ^XH[Ø\ˆXœ˜Z[IËˆİX]Nˆ	ÒÙ[˜[[ˆ[K]ZËˆ˜[[ˆÙHØ[˜[ˆ[ZÈY[][ZH\š˜[[˜[‹‰ËˆXÛÛˆ	ü'äbÉËˆÚ[™ˆ	Ú[›ÉËˆKˆÂˆYˆ	ÜÚÚ[ÉËˆ]Nˆ	ÔÚÚ[	ËˆXY[™Îˆ	Õ[˜[X[ˆÙ[X[\X[‰ËˆİX]Nˆ	ÓXZÚ[ˆ[™ÙÚH[˜[X[›XKXZÚ[ˆXZ\ˆÙ[X[\X[›XK‰ËˆXÛÛˆ	ü'ã,IËˆÚ[™ˆ	ÜÚÚ[ÉËˆKˆÂˆYˆ	Û]™[ZØ[\\ÉËˆ]Nˆ	Ô›ŞYZÈØ[\\ÉËˆXY[™Îˆ	ÕÙXœÚ]H›ŞYZÈØ[\\ÉËˆİX]Nˆ	ÕÙXœÚ]H[ZÈYØ\ËÜ™Ø[š\Ø\ÚK]]HÙYÚX][ˆØ[\\Ë‰ËˆXÛÛˆ	ü'ã¤ÉËˆÚ[™ˆ	Ü›Ú™XİÉËˆØ]YÛÜRYˆ	Ü›ŞYZËZØ[\\ÉËˆKˆÂˆYˆ	Û]™[][™[™Ø[‰Ëˆ]Nˆ	Õ[™[™Ø[ˆYÚ][	ËˆXY[™Îˆ	Õ[™[™Ø[ˆYÚ][	ËˆİX]Nˆ	Õ[™[™Ø[ˆÛ›[™HX[™Èš\ØHXZØH]Ø]]][ˆH‰ËˆXÛÛˆ	ü'ä£	ËˆÚ[™ˆ	Ü›Ú™XİÉËˆØ]YÛÜRYˆ	İ[™[™Ø[‹YYÚ][	ËˆKˆÂˆYˆ	Û]™[\Û™ÚÉËˆ]Nˆ	Ô›ŞYZÈÛ™ÚÉËˆXY[™Îˆ	Ô›ŞYZÈÛ™ÚÈ\Ø[™[‰ËˆİX]Nˆ	Ô›ŞYZÈYÚ][[ZÈÙYÚX][ˆÛ™ÚÈ[ˆØ[šK‰ËˆXÛÛˆ	ü'åc	ËˆÚ[™ˆ	Ü›Ú™XİÉËˆØ]YÛÜRYˆ	Ü›ŞYZË\Û™ÚÉËˆKˆÂˆYˆ	Û]™[ZØ\Ú\‰Ëˆ]Nˆ	ÒØ\Ú\ˆ	ˆÚÛÉËˆXY[™Îˆ	Ğ\ZØ\ÚHØ\Ú\ˆ	ˆÚÛÉËˆİX]Nˆ	Ğ\ZØ\ÚH[ZÈY[˜Ø]]˜[œØZÜÚK›ÙZË[ˆÙX]Z[ˆÚÛË‰ËˆXÛÛˆ	ü'æä‰ËˆÚ[™ˆ	Ü›Ú™XİÉËˆØ]YÛÜRYˆ	ÚØ\Ú\‹]ÚÛÉËˆKˆÂˆYˆ	Ø›Û\Ë[Z[‰Ëˆ]Nˆ	ÓZ[‹[Z[‰ËˆXY[™Îˆ	Ö›Û˜H›Û\ÎˆZ[‹[Z[‰ËˆİX]Nˆ	ÔX[™È[ZÈ›ŞYZÈ[X˜Z[ˆÙH\[‹‰ËˆXÛÛˆ	ø«d	ËˆÚ[™ˆ	Ø›Û\ÉËˆØ]YÛÜRYˆ	ÛZ[‹[Z[‰Ëˆ›Û\ÎˆYKˆKˆÂˆYˆ	ØÛÛXİ	Ëˆ]Nˆ	ÒÛÛZÉËˆXY[™Îˆ	ÓX\šH\šX[™ÉËˆİX]Nˆ	ĞYH›ŞYZÈ]]H[™Ú[ˆY[X\OÈX[™ÚHØ^XH]Ø]Ø[ZØ]HØ[˜[[šK‰ËˆXÛÛˆ	ü'äë	ËˆÚ[™ˆ	ØÛÛXİ	ËˆK—B

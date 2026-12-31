@@ -1,0 +1,56 @@
+/* Jarak tanaman kemampuan agar label tidak bertabrakan.
+   Dimuat setelah styles.css supaya menimpa aturan dasarnya. */
+
+.skills-plot {
+  gap: clamp(8px, 1.8vw, 16px);
+  padding: 6px 10px 0 36px;
+}
+
+.skill-line {
+  right: 10px;
+}
+
+@media (max-width: 720px) {
+  .skills-board {
+    padding: 10px 12px 8px;
+  }
+
+  .skills-plot {
+    gap: 14px;
+    padding: 6px 6px 8px 34px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+  }
+
+  .plant {
+    width: 64px;
+  }
+
+  .plant-label {
+    min-height: 34px;
+    padding: 0 2px;
+    font-size: 0.68rem;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-line {
+    left: 34px;
+    right: auto;
+    width: 570px;
+  }
+
+  .skill-line span {
+    left: -34px;
+  }
+
+  .skills-board::after {
+    content: 'Geser tanaman ke kiri untuk lihat semua →';
+    display: block;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #6b6485;
+    text-align: center;
+    line-height: 1.3;
+  }
+}

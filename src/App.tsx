@@ -12,7 +12,6 @@ import {
   levels,
   profile,
   skills,
-  skillsNote,
   type Level,
   type Project,
 } from './data/projects'
@@ -415,7 +414,7 @@ export default function App() {
               <div
                 key={mark}
                 className="skill-line"
-                style={{ bottom: `${88 + (mark / 100) * 150}px` }}
+                style={{ bottom: `${70 + (mark / 100) * 100}px` }}
                 aria-hidden="true"
               >
                 <span>{mark}</span>
@@ -435,7 +434,7 @@ export default function App() {
                 </span>
                 <span
                   className="plant-stem"
-                  style={{ height: `${26 + (clamp(skill.level, 0, 100) / 100) * 150}px` }}
+                  style={{ height: `${8 + (clamp(skill.level, 0, 100) / 100) * 100}px` }}
                 >
                   <span className="leaf leaf-a" />
                   <span className="leaf leaf-b" />
@@ -445,7 +444,6 @@ export default function App() {
               </div>
             ))}
           </div>
-          <p className="skills-note">{skillsNote}</p>
         </div>
       )
     }

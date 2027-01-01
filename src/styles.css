@@ -556,16 +556,147 @@ select {
 }
 
 /* Proyek */
+.project-list-wrap {
+  width: min(88vw, 460px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 100%;
+  pointer-events: auto;
+}
+
+.project-list-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 6px 8px;
+  background: rgba(27, 20, 54, 0.82);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.project-count {
+  font-family: var(--pixel);
+  font-size: 0.5rem;
+  line-height: 1.5;
+  color: #ffe066;
+}
+
+.project-scroll-hint {
+  font-size: 0.72rem;
+  color: #fff;
+  animation: scroll-hint-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes scroll-hint-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
 .project-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: min(88vw, 460px);
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   max-height: 100%;
   overflow-y: auto;
   padding: 2px 12px 12px 2px;
   pointer-events: auto;
   touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) rgba(27, 20, 54, 0.12);
+}
+
+.project-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.project-list::-webkit-scrollbar-track {
+  background: rgba(27, 20, 54, 0.12);
+  border-radius: 999px;
+}
+
+.project-list::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 999px;
+  border: 2px solid #fffdf5;
+}
+
+.project-list-body {
+  display: flex;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+}
+
+/* Pipa warp: satu proyek tampil, pindah proyek lewat pipa */
+.project-warp-wrap {
+  width: min(88vw, 460px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 100%;
+  pointer-events: auto;
+}
+
+.project-warp-hint {
+  font-size: 0.72rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.warp-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.warp-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 2px 0 rgba(27, 20, 54, 0.2);
+}
+
+.warp-dots span.is-active {
+  background: #ffd23f;
+}
+
+.warp-card {
+  animation: warp-card-pop 0.3s ease;
+}
+
+@keyframes warp-card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.control-buttons .ctrl.pipe-btn {
+  background: #8be060;
 }
 
 .project-card {
@@ -777,6 +908,95 @@ select {
 
 .char-inner.is-jumping {
   animation: jump 0.55s cubic-bezier(0.32, 0.72, 0.45, 1);
+}
+
+.zone-pipe {
+  position: absolute;
+  left: 14vw;
+  bottom: calc(var(--ground) - 2px);
+  width: 84px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 4;
+  line-height: 0;
+}
+
+.zone-pipe.is-active {
+  z-index: 7;
+}
+
+.zone-pipe .warp-pipe-svg {
+  display: block;
+  width: 84px;
+  height: 56px;
+}
+
+.warp-pipe {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 56px;
+  z-index: 0;
+  line-height: 0;
+}
+
+.warp-pipe.is-active {
+  z-index: 3;
+}
+
+.warp-pipe svg {
+  display: block;
+  width: 84px;
+  height: 56px;
+}
+
+.warp-pipe svg.is-active {
+  animation: pipe-gulp 0.42s ease-in-out;
+}
+
+@keyframes pipe-gulp {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  45% {
+    transform: translateY(3px) scaleY(0.9);
+  }
+}
+
+.char-inner.is-warping-in {
+  animation: warp-in 0.42s ease-in forwards;
+}
+
+.char-inner.is-warping-out {
+  animation: warp-out 0.42s ease-out forwards;
+}
+
+@keyframes warp-in {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(56px);
+    opacity: 0;
+  }
+}
+
+@keyframes warp-out {
+  0% {
+    transform: translateY(56px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .char-svg {
@@ -1514,6 +1734,15 @@ select {
 
   .controls {
     padding: 0 10px 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .project-list-body {
+    flex-direction: column;
+  }
+  .project-warp-hint {
+    font-size: 0.66rem;
   }
 }
 

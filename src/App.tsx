@@ -25,6 +25,9 @@ const END_PAD = 340
 const WALK_SPEED = 560 // px per detik saat tombol panah ditahan
 const WHEEL_FACTOR = 2.2 // px dunia per 1 px roda mouse
 const STEP_INTERVAL = 300 // ms jarak antar bunyi langkah
+const PIPE_HEIGHT = 56
+const GRAVITY = 2200
+const JUMP_VEL = 680
 
 const FLOWER_COLORS = ['#ff6b8b', '#ffb52e', '#7c5cff', '#ff8c42', '#2ec4b6']
 
@@ -45,6 +48,35 @@ function mailLink(email: string) {
 
 function charScreenX(vw: number) {
   return Math.round(clamp(vw * 0.2, 86, 250))
+}
+
+// Kategori "padat" = punya 2 proyek atau lebih, jadi perlu cara pindah proyek.
+function denseCategoryIdForLevel(levelIndex: number): string | null {
+  const level = levels[levelIndex]
+  if (!level) return null
+  if (level.kind !== 'projects' && level.kind !== 'bonus') return null
+  const category = categories.find((c) => c.id === level.categoryId)
+  if (!category || category.projects.length < 2) return null
+  return category.id
+}
+
+function WarpPipe({ active }: { active?: boolean }) {
+  return (
+    <svg
+      className={`warp-pipe-svg${active ? ' is-active' : ''}`}
+      viewBox="0 0 84 56"
+      width="84"
+      height="56"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="80" height="18" fill="#2fb544" stroke="#1b1436" strokeWidth="3" />
+      <rect x="12" y="20" width="60" height="34" fill="#2fb544" stroke="#1b1436" strokeWidth="3" />
+      <rect x="18" y="22" width="10" height="30" fill="#7fe07f" />
+      <rect x="14" y="8" width="52" height="6" fill="#7fe07f" />
+      <rect x="46" y="22" width="18" height="30" fill="#1e8a33" opacity="0.45" />
+    </svg>
+  )
 }
 
 function PixelFlower({ color }: { color: string }) {
@@ -70,6 +102,9 @@ export default function App() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [selected, setSelected] = useState<{ project: Project; categoryTitle: string } | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [projectIndex, setProjectIndex] = useState<Record<string, number>>({})
+  const [warpPhase, setWarpPhase] = useState<'idle' | 'enter' | 'exit'>('idle')
+  const [onPipe, setOnPipe] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
   // Nomor level (zona bonus tidak dapat nomor)
@@ -96,10 +131,25 @@ export default function App() {
   const selectedRef = useRef(false)
   const dragRef = useRef<{ id: number; startX: number; startTarget: number } | null>(null)
   const downAtRef = useRef(0)
+  const projectIndexRef = useRef<Record<string, number>>({})
+  const warpPhaseRef = useRef<'idle' | 'enter' | 'exit'>('idle')
+  const charYRef = useRef(0)
+  const charVYRef = useRef(0)
+  const onGroundRef = useRef(true)
+  const onPipeRef = useRef(false)
+  const lastOnPipeSyncRef = useRef(false)
+  const warpTimersRef = useRef<number[]>([])
 
   useEffect(() => {
     selectedRef.current = selected !== null
   }, [selected])
+
+  // Bersihkan timer warp saat komponen dilepas.
+  useEffect(() => {
+    return () => {
+      warpTimersRef.current.forEach((id) => window.clearTimeout(id))
+    }
+  }, [])
 
   // Tutup peta level saat klik di luar atau tekan Esc
   useEffect(() => {
@@ -128,12 +178,42 @@ export default function App() {
   )
 
   const jump = useCallback(() => {
-    const inner = charInnerRef.current
-    if (!inner || inner.classList.contains('is-jumping')) return
+    if (selectedRef.current || warpPhaseRef.current !== 'idle') return
+    if (!onGroundRef.current && !onPipeRef.current) return
     unlockSfx()
     playJump()
-    inner.classList.add('is-jumping')
-    window.setTimeout(() => inner.classList.remove('is-jumping'), 560)
+    charVYRef.current = JUMP_VEL
+    onGroundRef.current = false
+    onPipeRef.current = false
+  }, [])
+
+  // Pipa warp: karakter masuk pipa, lalu muncul lagi dengan proyek berikutnya.
+  const warpProject = useCallback((dir: 1 | -1) => {
+    if (warpPhaseRef.current !== 'idle') return
+    const categoryId = denseCategoryIdForLevel(activeRef.current)
+    if (!categoryId) return
+    const category = categories.find((item) => item.id === categoryId)
+    if (!category || category.projects.length < 2) return
+    const current = projectIndexRef.current[categoryId] ?? 0
+    const next = (current + dir + category.projects.length) % category.projects.length
+    if (next === current) return
+    unlockSfx()
+    playJump()
+    warpPhaseRef.current = 'enter'
+    setWarpPhase('enter')
+    const enterTimer = window.setTimeout(() => {
+      const updated = { ...projectIndexRef.current, [categoryId]: next }
+      projectIndexRef.current = updated
+      setProjectIndex(updated)
+      warpPhaseRef.current = 'exit'
+      setWarpPhase('exit')
+      const exitTimer = window.setTimeout(() => {
+        warpPhaseRef.current = 'idle'
+        setWarpPhase('idle')
+      }, 420)
+      warpTimersRef.current.push(exitTimer)
+    }, 420)
+    warpTimersRef.current.push(enterTimer)
   }, [])
 
   // Game loop: gerakan, kamera, parallax, level aktif
@@ -148,7 +228,10 @@ export default function App() {
       const travel = Math.max(1, trackWidth - vw)
       const state = lo.current
 
-      const dir = selectedRef.current ? 0 : (state.right ? 1 : 0) - (state.left ? 1 : 0)
+      const dir =
+        selectedRef.current || warpPhaseRef.current !== 'idle'
+          ? 0
+          : (state.right ? 1 : 0) - (state.left ? 1 : 0)
       if (dir !== 0) {
         state.target = clamp(state.target + (dir * WALK_SPEED * dt) / travel, 0, 1)
       }
@@ -165,7 +248,49 @@ export default function App() {
       if (barRef.current) barRef.current.style.width = `${state.current * 100}%`
 
       const charX = cameraX + charScreenX(vw)
-      if (charWrapRef.current) charWrapRef.current.style.left = `${charX}px`
+      const idx = clamp(Math.floor(charX / LEVEL_W), 0, levels.length - 1)
+
+      // Fisika vertikal: gravitasi, lompat, dan berdiri di atas pipa.
+      const dense = denseCategoryIdForLevel(idx) !== null
+      let overPipe = false
+      if (dense) {
+        const pipeOffset = Math.round(vw * 0.14)
+        const pipeLeft = idx * LEVEL_W + pipeOffset
+        const pipeRight = pipeLeft + 84
+        const charW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--char-w')) || 64
+        const charLeft = charX - charW / 2
+        const charRight = charX + charW / 2
+        overPipe = charRight > pipeLeft && charLeft < pipeRight
+      }
+
+      if (warpPhaseRef.current !== 'idle' || selectedRef.current) {
+        charYRef.current = 0
+        charVYRef.current = 0
+        onGroundRef.current = true
+        onPipeRef.current = false
+      } else {
+        const prevY = charYRef.current
+        charVYRef.current -= GRAVITY * dt
+        charYRef.current += charVYRef.current * dt
+        if (charYRef.current <= 0) {
+          charYRef.current = 0
+          charVYRef.current = 0
+          onGroundRef.current = true
+          onPipeRef.current = false
+        } else if (charVYRef.current <= 0 && overPipe && prevY >= PIPE_HEIGHT && charYRef.current <= PIPE_HEIGHT) {
+          charYRef.current = PIPE_HEIGHT
+          charVYRef.current = 0
+          onPipeRef.current = true
+          onGroundRef.current = false
+        } else if (onPipeRef.current && !overPipe) {
+          onPipeRef.current = false
+        }
+      }
+
+      if (charWrapRef.current) {
+        charWrapRef.current.style.left = `${charX}px`
+        charWrapRef.current.style.bottom = `calc(var(--ground) - 2px + ${charYRef.current}px)`
+      }
 
       const moving = Math.abs(diff) > 0.0002 || dir !== 0
       if (moving !== walkingRef.current) {
@@ -177,10 +302,15 @@ export default function App() {
         playStep()
       }
 
-      const idx = clamp(Math.floor(charX / LEVEL_W), 0, levels.length - 1)
       if (idx !== activeRef.current) {
         activeRef.current = idx
         setActiveIndex(idx)
+      }
+
+      // Panah pindah proyek hanya muncul saat karakter berdiri di atas pipa.
+      if (onPipeRef.current !== lastOnPipeSyncRef.current) {
+        lastOnPipeSyncRef.current = onPipeRef.current
+        setOnPipe(onPipeRef.current)
       }
 
       raf = requestAnimationFrame(tick)
@@ -196,7 +326,11 @@ export default function App() {
     if (!stage) return
 
     const onWheel = (event: WheelEvent) => {
-      if (selectedRef.current) return
+      if (selectedRef.current || warpPhaseRef.current !== 'idle') return
+      // Biarkan papan proyek/skill yang bisa digulir menangani roda mouse sendiri,
+      // supaya pengunjung bisa menggulir daftar proyek tanpa menggerakkan dunia.
+      const target = event.target as HTMLElement | null
+      if (target?.closest('.project-list, .board, .skills-board, .project-list-body')) return
       event.preventDefault()
       const travel = Math.max(1, trackWidth - window.innerWidth)
       const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX
@@ -229,11 +363,23 @@ export default function App() {
           break
         case ' ':
         case 'Spacebar':
+          jump()
+          event.preventDefault()
+          break
         case 'ArrowUp':
         case 'w':
         case 'W':
-          jump()
+          if (denseCategoryIdForLevel(activeRef.current) && onPipeRef.current) warpProject(1)
+          else jump()
           event.preventDefault()
+          break
+        case 'ArrowDown':
+        case 's':
+        case 'S':
+          if (denseCategoryIdForLevel(activeRef.current) && onPipeRef.current) {
+            warpProject(-1)
+            event.preventDefault()
+          }
           break
       }
     }
@@ -262,14 +408,16 @@ export default function App() {
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', clearKeys)
     }
-  }, [jump, trackWidth])
+  }, [jump, warpProject, trackWidth])
 
   // Geser layar (pointer / sentuhan)
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (selectedRef.current) return
+    if (selectedRef.current || warpPhaseRef.current !== 'idle') return
     unlockSfx()
     const target = event.target as HTMLElement
     if (target.closest('button, a, select')) return
+    // Jangan geser dunia saat pengunjung menyentuh/menggulir papan proyek atau skill.
+    if (target.closest('.project-list, .board, .skills-board, .project-list-body')) return
     dragRef.current = {
       id: event.pointerId,
       startX: event.clientX,
@@ -353,15 +501,30 @@ export default function App() {
         </div>
       )
     }
-    return (
-      <div className="project-list">
-        {category.projects.map((project) => (
+
+    // Kategori padat: satu proyek tampil, pindah proyek lewat pipa warp.
+    if (category.projects.length >= 2) {
+      const index = (projectIndex[category.id] ?? 0) % category.projects.length
+      const project = category.projects[index]
+      return (
+        <div className="project-warp-wrap">
+          <div className="project-list-meta" aria-live="polite">
+            <span className="project-count">
+              Proyek {index + 1}/{category.projects.length}
+            </span>
+            <span className="project-warp-hint">▲ masuk pipa · ▼ kembali</span>
+          </div>
+          <div className="warp-dots" aria-hidden="true">
+            {category.projects.map((item, dotIndex) => (
+              <span key={item.id} className={dotIndex === index ? 'is-active' : ''} />
+            ))}
+          </div>
           <button
             key={project.id}
             type="button"
-            className="project-card board"
+            className="project-card board warp-card"
             onClick={() => openProject(project, category.title)}
-            aria-label={`Buka detail ${project.title}`}
+            aria-label={`Buka detail ${project.title} (${index + 1} dari ${category.projects.length})`}
           >
             <span className="project-thumb">
               <img src={project.image} alt={project.imageAlt} loading="lazy" />
@@ -373,7 +536,37 @@ export default function App() {
               <span className="card-cta">Buka detail ▶</span>
             </span>
           </button>
-        ))}
+        </div>
+      )
+    }
+
+    // Kategori dengan satu proyek: papan biasa.
+    const project = category.projects[0]
+    return (
+      <div className="project-list-wrap">
+        <div className="project-list-meta" aria-live="polite">
+          <span className="project-count">{category.projects.length} proyek</span>
+        </div>
+        <div className="project-list-body">
+          <div className="project-list">
+            <button
+              type="button"
+              className="project-card board"
+              onClick={() => openProject(project, category.title)}
+              aria-label={`Buka detail ${project.title}`}
+            >
+              <span className="project-thumb">
+                <img src={project.image} alt={project.imageAlt} loading="lazy" />
+                {project.placeholder && <span className="badge">Data contoh</span>}
+              </span>
+              <span className="project-info">
+                <span className="project-title">{project.title}</span>
+                <span className="project-summary">{project.summary}</span>
+                <span className="card-cta">Buka detail ▶</span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     )
   }
@@ -489,6 +682,7 @@ export default function App() {
   }
 
   const activeLevel = levels[activeIndex]
+  const activeIsDense = denseCategoryIdForLevel(activeIndex) !== null
 
   return (
     <div className="game">
@@ -594,6 +788,16 @@ export default function App() {
               >
                 <span className="coin coin-1" aria-hidden="true" />
                 <span className="coin coin-2" aria-hidden="true" />
+                {denseCategoryIdForLevel(index) && (
+                  <button
+                    type="button"
+                    className={`zone-pipe${warpPhase !== 'idle' ? ' is-active' : ''}`}
+                    aria-label="Masuk pipa: proyek berikutnya"
+                    onClick={() => warpProject(1)}
+                  >
+                    <WarpPipe active={warpPhase !== 'idle'} />
+                  </button>
+                )}
                 <div className="zone-inner">
                   <header className="zone-head">
                     <span className="zone-badge">{num ? `Level ${num}` : 'Bonus'}</span>
@@ -607,7 +811,12 @@ export default function App() {
           })}
 
           <div className="char-wrap" ref={charWrapRef}>
-            <div className="char-inner" ref={charInnerRef}>
+            <div
+              className={`char-inner${warpPhase === 'enter' ? ' is-warping-in' : ''}${
+                warpPhase === 'exit' ? ' is-warping-out' : ''
+              }`}
+              ref={charInnerRef}
+            >
               <span className="char-shadow" aria-hidden="true" />
               <PixelCharacter svgRef={charSvgRef} />
             </div>
@@ -617,10 +826,28 @@ export default function App() {
 
       <div className="controls">
         <p className="hint">
-          <span className="hint-desktop">
-            Scroll atau tekan ← → untuk jalan · Spasi untuk lompat
-          </span>
-          <span className="hint-mobile">Geser layar atau tekan ▶ untuk maju</span>
+          {activeIsDense ? (
+            onPipe ? (
+              <>
+                <span className="hint-desktop">
+                  Tekan ▲ untuk masuk pipa (proyek berikutnya) · ▼ untuk proyek sebelumnya
+                </span>
+                <span className="hint-mobile">Tekan ▲/▼ untuk pindah proyek lewat pipa</span>
+              </>
+            ) : (
+              <>
+                <span className="hint-desktop">Lompat ke atas pipa hijau untuk pindah proyek</span>
+                <span className="hint-mobile">Lompat ke pipa untuk pindah proyek</span>
+              </>
+            )
+          ) : (
+            <>
+              <span className="hint-desktop">
+                Scroll atau tekan ← → untuk jalan · Spasi untuk lompat
+              </span>
+              <span className="hint-mobile">Geser layar atau tekan ▶ untuk maju</span>
+            </>
+          )}
         </p>
         <div className="control-buttons">
           <button
@@ -637,9 +864,30 @@ export default function App() {
           >
             ◀
           </button>
-          <button type="button" className="ctrl jump" aria-label="Lompat" onClick={jump}>
-            ▲
-          </button>
+          {activeIsDense && onPipe ? (
+            <>
+              <button
+                type="button"
+                className="ctrl pipe-btn"
+                aria-label="Proyek sebelumnya lewat pipa"
+                onClick={() => warpProject(-1)}
+              >
+                ▼
+              </button>
+              <button
+                type="button"
+                className="ctrl jump pipe-btn"
+                aria-label="Proyek berikutnya lewat pipa"
+                onClick={() => warpProject(1)}
+              >
+                ▲
+              </button>
+            </>
+          ) : (
+            <button type="button" className="ctrl jump" aria-label="Lompat" onClick={jump}>
+              ▲
+            </button>
+          )}
           <button
             type="button"
             className="ctrl"

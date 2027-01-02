@@ -103,7 +103,7 @@ export default function App() {
   const [selected, setSelected] = useState<{ project: Project; categoryTitle: string } | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [projectIndex, setProjectIndex] = useState<Record<string, number>>({})
-  const [warpPhase, setWarpPhase] = useState<'idle' | 'enter' | 'exit'>('idle')
+  const [warpPhase, setWarpPhase] = useState<'idle' | 'climb' | 'rise' | 'sink' | 'ropeDown'>('idle')
   const [onPipe, setOnPipe] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
@@ -132,13 +132,14 @@ export default function App() {
   const dragRef = useRef<{ id: number; startX: number; startTarget: number } | null>(null)
   const downAtRef = useRef(0)
   const projectIndexRef = useRef<Record<string, number>>({})
-  const warpPhaseRef = useRef<'idle' | 'enter' | 'exit'>('idle')
+  const warpPhaseRef = useRef<'idle' | 'climb' | 'rise' | 'sink' | 'ropeDown'>('idle')
   const charYRef = useRef(0)
   const charVYRef = useRef(0)
   const onGroundRef = useRef(true)
   const onPipeRef = useRef(false)
   const lastOnPipeSyncRef = useRef(false)
   const warpTimersRef = useRef<number[]>([])
+  const warpDirRef = useRef<1 | -1>(1)
 
   useEffect(() => {
     selectedRef.current = selected !== null
@@ -187,7 +188,8 @@ export default function App() {
     onPipeRef.current = false
   }, [])
 
-  // Pipa warp: karakter masuk pipa, lalu muncul lagi dengan proyek berikutnya.
+  // Pipa warp: animasi tali. ▲: karakter naik tali ke atas, lalu muncul dari bawah pipa naik ke atas pipa.
+  // ▼: karakter turun masuk pipa, lalu muncul dari atas memakai tali turun ke atas pipa.
   const warpProject = useCallback((dir: 1 | -1) => {
     if (warpPhaseRef.current !== 'idle') return
     const categoryId = denseCategoryIdForLevel(activeRef.current)
@@ -199,21 +201,27 @@ export default function App() {
     if (next === current) return
     unlockSfx()
     playJump()
-    warpPhaseRef.current = 'enter'
-    setWarpPhase('enter')
-    const enterTimer = window.setTimeout(() => {
+    warpDirRef.current = dir
+    const isUp = dir === 1
+    const phase1: 'climb' | 'sink' = isUp ? 'climb' : 'sink'
+    const phase2: 'rise' | 'ropeDown' = isUp ? 'rise' : 'ropeDown'
+    const dur1 = isUp ? 450 : 400
+    const dur2 = isUp ? 400 : 450
+    warpPhaseRef.current = phase1
+    setWarpPhase(phase1)
+    const t1 = window.setTimeout(() => {
       const updated = { ...projectIndexRef.current, [categoryId]: next }
       projectIndexRef.current = updated
       setProjectIndex(updated)
-      warpPhaseRef.current = 'exit'
-      setWarpPhase('exit')
-      const exitTimer = window.setTimeout(() => {
+      warpPhaseRef.current = phase2
+      setWarpPhase(phase2)
+      const t2 = window.setTimeout(() => {
         warpPhaseRef.current = 'idle'
         setWarpPhase('idle')
-      }, 420)
-      warpTimersRef.current.push(exitTimer)
-    }, 420)
-    warpTimersRef.current.push(enterTimer)
+      }, dur2)
+      warpTimersRef.current.push(t2)
+    }, dur1)
+    warpTimersRef.current.push(t1)
   }, [])
 
   // Game loop: gerakan, kamera, parallax, level aktif
@@ -264,10 +272,11 @@ export default function App() {
       }
 
       if (warpPhaseRef.current !== 'idle' || selectedRef.current) {
-        charYRef.current = 0
+        // Selama warp, karakter tetap di atas pipa (agar tombol ▼▲ tetap ada).
+        charYRef.current = selectedRef.current ? 0 : PIPE_HEIGHT
         charVYRef.current = 0
-        onGroundRef.current = true
-        onPipeRef.current = false
+        onGroundRef.current = false
+        onPipeRef.current = !selectedRef.current && dense
       } else {
         const prevY = charYRef.current
         charVYRef.current -= GRAVITY * dt
@@ -811,9 +820,14 @@ export default function App() {
           })}
 
           <div className="char-wrap" ref={charWrapRef}>
+            {(warpPhase === 'climb' || warpPhase === 'ropeDown') && (
+              <div className="warp-rope" aria-hidden="true" />
+            )}
             <div
-              className={`char-inner${warpPhase === 'enter' ? ' is-warping-in' : ''}${
-                warpPhase === 'exit' ? ' is-warping-out' : ''
+              className={`char-inner${warpPhase === 'climb' ? ' is-climbing' : ''}${
+                warpPhase === 'rise' ? ' is-rising' : ''
+              }${warpPhase === 'sink' ? ' is-sinking' : ''}${
+                warpPhase === 'ropeDown' ? ' is-rope-descending' : ''
               }`}
               ref={charInnerRef}
             >

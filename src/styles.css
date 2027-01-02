@@ -977,6 +977,22 @@ select {
   animation: warp-out 0.42s ease-out forwards;
 }
 
+.char-inner.is-climbing {
+  animation: climb-up 0.45s ease-in forwards;
+}
+
+.char-inner.is-rising {
+  animation: rise-from-pipe 0.4s ease-out forwards;
+}
+
+.char-inner.is-sinking {
+  animation: warp-in 0.4s ease-in forwards;
+}
+
+.char-inner.is-rope-descending {
+  animation: descend-from-top 0.45s ease-out forwards;
+}
+
 @keyframes warp-in {
   0% {
     transform: translateY(0);
@@ -996,6 +1012,70 @@ select {
   100% {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+@keyframes climb-up {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-230px);
+    opacity: 0;
+  }
+}
+
+@keyframes rise-from-pipe {
+  0% {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes descend-from-top {
+  0% {
+    transform: translateY(-230px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Tali pixel sederhana */
+.warp-rope {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 6px;
+  margin-left: -3px;
+  height: 120vh;
+  transform-origin: bottom center;
+  animation: rope-drop 0.25s steps(6, end) forwards;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    #f7f1d8 0px,
+    #f7f1d8 4px,
+    #8b6b3f 4px,
+    #8b6b3f 8px
+  );
+  box-shadow: 2px 0 0 #1b1436, -2px 0 0 #1b1436;
+}
+
+@keyframes rope-drop {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
   }
 }
 
